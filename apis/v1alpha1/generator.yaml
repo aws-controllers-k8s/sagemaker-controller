@@ -1275,6 +1275,9 @@ resources:
 ignore:
   resource_names:
     - Algorithm
+    - AIBenchmarkJob
+    - AIRecommendationJob
+    - AIWorkloadConfig
     # - App
     - AutoMLJob
     - AutoMLJobV2
@@ -1309,6 +1312,7 @@ ignore:
     - InferenceExperiment
     # - LabelingJob
     # - Model
+    - MlflowApp
     - MlflowTrackingServer
     - ModelCard
     - ModelCardExportJob
@@ -1326,6 +1330,7 @@ ignore:
     # - Pipeline
     - PresignedDomainUrl
     - PresignedNotebookInstanceUrl
+    - PresignedMlflowAppUrl
     - PresignedMlflowTrackingServerUrl
     # - ProcessingJob
     # - Project
@@ -1399,3 +1404,32 @@ ignore:
     - AdditionalS3DataSource.ETag
     - ModelPackageContainerDefinition.ModelDataETag
     - SourceAlgorithm.ModelDataETag
+    # Not yet supported fields from SDK v1.244.0
+    - CreateEndpointConfigInput.MetricsConfig
+    - DescribeEndpointConfigOutput.MetricsConfig
+    - ProductionVariant.VariantInstanceProvisionTimeoutInSeconds
+    - ProductionVariantManagedInstanceScaling.ScaleInPolicy
+    - CreateInferenceComponentInput.Specifications
+    - DescribeInferenceComponentOutput.Specifications
+    - InferenceComponentSpecification.DataCacheConfig
+    - InferenceComponentSpecification.InstanceType
+    - InferenceComponentSpecification.SchedulingConfig
+    - InferenceComponentSpecificationSummary.DataCacheConfig
+    - InferenceComponentSpecificationSummary.InstanceType
+    - InferenceComponentSpecificationSummary.SchedulingConfig
+    - CreateModelPackageInput.ModelPackageRegistrationType
+    - DescribeModelPackageOutput.ModelPackageRegistrationType
+    - ModelPackageContainerDefinition.AdditionalModelDataSources
+    - ModelPackageContainerDefinition.BaseModel
+    - ModelPackageContainerDefinition.IsCheckpoint
+    - DataSource.DatasetSource
+    - StartPipelineExecutionInput.MlflowExperimentName
+    - CreateTrainingJobInput.MlflowConfig
+    - DescribeTrainingJobOutput.MlflowConfig
+    - CreateTrainingJobInput.ModelPackageConfig
+    - DescribeTrainingJobOutput.ModelPackageConfig
+    - TrainingJob.OutputModelPackageArn
+    - CreateTrainingJobInput.ServerlessJobConfig
+    - DescribeTrainingJobOutput.ServerlessJobConfig
+    # UpdateDomain rejects VpcId changes except on Unified Studio domains
+    - UpdateDomainInput.VpcId
