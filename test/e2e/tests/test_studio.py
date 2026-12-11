@@ -624,8 +624,8 @@ class TestDomain:
         )
 
         condition.assert_synced(domain_reference)
-
-        
+        condition.assert_synced(user_profile_reference)
+        condition.assert_synced(app_reference)
 
     def create_app_space(self, app_space_fixture):
         (
@@ -659,6 +659,7 @@ class TestDomain:
         )
 
         condition.assert_synced(domain_reference)
+        condition.assert_synced(app_reference)
 
     def test_studio(self, private_space_fixture, app_user_profile_fixture, app_space_fixture):
         self.create_private_space(private_space_fixture)

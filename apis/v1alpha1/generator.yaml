@@ -51,6 +51,10 @@ resources:
         from:
           operation: DescribeApp
           path: Status
+      RecoveryMode:
+        is_immutable: true
+        compare:
+          is_ignored: true
       ResourceSpec:
         late_initialize:
           min_backoff_seconds: 5
@@ -116,6 +120,7 @@ resources:
       AppNetworkAccessType:
         late_initialize:
           min_backoff_seconds: 5
+          skip_incomplete_check: {}
       DefaultUserSettings.CodeEditorAppSettings:
         late_initialize:
           min_backoff_seconds: 5
@@ -131,6 +136,7 @@ resources:
       DefaultUserSettings.DefaultLandingURI:
         late_initialize:
           min_backoff_seconds: 5
+          skip_incomplete_check: {}
       DefaultUserSettings.JupyterLabAppSettings:
         late_initialize:
           min_backoff_seconds: 5
@@ -162,6 +168,7 @@ resources:
       DefaultUserSettings.StudioWebPortal:
         late_initialize:
           min_backoff_seconds: 5
+          skip_incomplete_check: {}
       DefaultUserSettings.TensorBoardAppSettings:
         late_initialize:
           min_backoff_seconds: 5
@@ -1269,6 +1276,7 @@ resources:
       UserSettings.SpaceStorageSettings:
         late_initialize:
           min_backoff_seconds: 5
+          skip_incomplete_check: {}
       Tags:
         compare:
           is_ignored: true

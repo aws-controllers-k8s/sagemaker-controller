@@ -251,12 +251,6 @@ func (rm *resourceManager) LateInitialize(
 func (rm *resourceManager) incompleteLateInitialization(
 	res acktypes.AWSResource,
 ) bool {
-	ko := rm.concreteResource(res).ko.DeepCopy()
-	if ko.Spec.UserSettings != nil {
-		if ko.Spec.UserSettings.SpaceStorageSettings == nil {
-			return true
-		}
-	}
 	return false
 }
 

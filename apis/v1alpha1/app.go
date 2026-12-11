@@ -37,6 +37,7 @@ type AppSpec struct {
 	// +kubebuilder:validation:Required
 	DomainID *string `json:"domainID"`
 	// Indicates whether the application is launched in recovery mode.
+	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	RecoveryMode *bool `json:"recoveryMode,omitempty"`
 	// The instance type and the Amazon Resource Name (ARN) of the SageMaker AI
 	// image created on the instance.
