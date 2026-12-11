@@ -251,20 +251,6 @@ func (rm *resourceManager) LateInitialize(
 func (rm *resourceManager) incompleteLateInitialization(
 	res acktypes.AWSResource,
 ) bool {
-	ko := rm.concreteResource(res).ko.DeepCopy()
-	if ko.Spec.AppNetworkAccessType == nil {
-		return true
-	}
-	if ko.Spec.DefaultUserSettings != nil {
-		if ko.Spec.DefaultUserSettings.DefaultLandingURI == nil {
-			return true
-		}
-	}
-	if ko.Spec.DefaultUserSettings != nil {
-		if ko.Spec.DefaultUserSettings.StudioWebPortal == nil {
-			return true
-		}
-	}
 	return false
 }
 
