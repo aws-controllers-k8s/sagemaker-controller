@@ -27,6 +27,6 @@ var (
 // that generated this controller's code. They are baked in at code-generation
 // time and are immutable for the life of the generated code.
 const (
-	ACKGenerateVersion   = "v0.68.0-10-gf990af0"
-	ACKGenerateBuildDate = "2026-12-07T14:56:49Z"
+	ACKGenerateVersion   = "v0.69.0"
+	ACKGenerateBuildDate = "2026-12-10T21:58:56Z"
 )
