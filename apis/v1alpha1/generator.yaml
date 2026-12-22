@@ -854,6 +854,10 @@ resources:
     fields:
       PipelineDefinition:
         is_document: true
+      PipelineDisplayName:
+        late_initialize:
+          min_backoff_seconds: 5
+          skip_incomplete_check: {}
       PipelineStatus:
         is_read_only: true
         print:
