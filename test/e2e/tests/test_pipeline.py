@@ -144,6 +144,9 @@ class TestPipeline:
             reference, ack_condition.CONDITION_TYPE_RESOURCE_SYNCED, "True"
         )
 
+        resource = k8s.get_resource(reference)
+        assert resource["spec"].get("pipelineDisplayName") == pipeline_desc["PipelineDisplayName"]
+
         # Update the resource
         new_pipeline_display_name = random_suffix_name("updated-display-name", 38)
         spec["spec"]["pipelineDisplayName"] = new_pipeline_display_name
